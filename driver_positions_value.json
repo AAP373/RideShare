@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DriverPositionEvent",
+  "description": "Telemetry event emitted by active drivers every 4 seconds. Validated at the WebSocket manager before publishing to Kafka.",
+  "type": "object",
+  "required": ["driver_id", "timestamp", "latitude", "longitude"],
+  "additionalProperties": false,
+  "properties": {
+    "driver_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique driver UUID. Used as Kafka partition key to guarantee per-driver ordering."
+    },
+    "timestamp": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Unix epoch milliseconds at the moment the GPS fix was acquired on the device."
+    },
+    "latitude": {
+      "type": "number",
+      "minimum": -90.0,
+      "maximum": 90.0,
+      "description": "WGS-84 latitude in decimal degrees."
+    },
+    "longitude": {
+      "type": "number",
+      "minimum": -180.0,
+      "maximum": 180.0,
+      "description": "WGS-84 longitude in decimal degrees."
+    },
+    "speed_kph": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 250.0,
+      "description": "Ground speed in km/h derived from consecutive GPS fixes."
+    },
+    "bearing": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 360.0,
+      "description": "Direction of travel in degrees (0 = north, 90 = east)."
+    },
+    "accuracy_metres": {
+      "type": "number",
+      "minimum": 0.0,
+      "description": "Horizontal accuracy radius reported by the device GPS chip."
+    }
+  }
+}
